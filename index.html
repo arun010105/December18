@@ -781,12 +781,20 @@ requestAnimationFrame(frameLoop);
 </audio>
 
 <script>
+
 function startExperience() {
     document.getElementById("intro-screen").style.display = "none";
+
     const music = document.getElementById("bg-music");
     music.volume = 0.8;
-    music.play();
+    music.play().catch(() => {});
+
+    setTimeout(() => {
+        document.getElementById("bartika-scene")
+            .classList.add("show");
+    }, 10000);
 }
+
 </script>
 
 </body>
