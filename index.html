@@ -350,6 +350,32 @@
   font-size: 15px;
   cursor: pointer;
     }
+  .surprise-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin: 30px auto 10px;
+}
+
+.surprise-buttons button {
+  width: min(280px, 90%);
+  padding: 14px 18px;
+  border: 1px solid #ffe2a0;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #ffe39a, #e9ad48);
+  color: #35200b;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ffd36c44;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.surprise-buttons button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 28px #ffd36c88;
+}
 </style>
 </head>
 <body>
@@ -960,6 +986,17 @@ requestAnimationFrame(frameLoop);
   font-size:15px;font-weight:bold;cursor:pointer;">
   One Last Surprise, Sabuu ♡
 </button>
+  <div class="surprise-buttons">
+
+  <button onclick="openBartikaSurprise()">
+    A Special Surprise for You ♡
+  </button>
+
+  <button onclick="showFinalSurprise()">
+    One Last Surprise, Sabuu ♡
+  </button>
+
+  /<div>
 </div>
 <audio id="bg-music" loop preload="auto">
     <source src="./margaret.mp3" type="audio/mpeg">
@@ -991,6 +1028,13 @@ function closeFinalSurprise() {
 
   if (scene) {
     scene.classList.remove("active");
+  }
+  }
+  function openBartikaSurprise() {
+  const bartika = document.getElementById("bartika-scene");
+
+  if (bartika) {
+    bartika.classList.add("show");
   }
   }
 
